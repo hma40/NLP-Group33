@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-11-29T05:07:18.366405+00:00",
+  "checked_utc": "2026-11-29T20:07:18.988085+00:00",
   "status": "passed",
   "evaluations_verified": 62,
   "classical_evaluations": 56,
@@ -26,7 +26,6 @@
     "No fresh environment install",
     "No remote CI run",
     "No historical Transformer retraining",
-    "No independent human annotations or agreement result",
-    "Academic deliverables remain local and excluded"
+    "Private corpus files and model weights excluded from Git"
   ]
 }

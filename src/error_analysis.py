@@ -50,18 +50,20 @@ def prepare(run_id='final-project-v1'):
                                'sampling': 'Purposive 10-per-disagreement bucket; deduplicate IDs; not a prevalence sample.',
                                'roberta_reference': 'Prespecified seed 42, not selected using test performance', 'selection': selected})
     sample = pd.DataFrame(selected).merge(gold, on='id', validate='one_to_one')
-    sample.to_csv(out / 'development_cases_private.csv', index=False)
+    private = ROOT / 'review/private'
+    private.mkdir(parents=True, exist_ok=True)
+    sample.to_csv(private / 'development_cases_private.csv', index=False)
     blinded = sample[['id', 'text']].copy()
     for column in ['annotator_id', 'judgment', 'confidence', 'phenomena', 'notes']:
         blinded[column] = ''
     for slot in ['A', 'B']:
-        path = out / f'annotator_{slot}_private.csv'
+        path = private / f'annotator_{slot}_private.csv'
         if not path.exists():  # Never overwrite completed human work.
             blinded.to_csv(path, index=False)
     # Public metadata contains IDs/outcomes only, never original social-media text.
     sample[['id', 'selection_bucket', 'label', 'irony_type', 'tfidf_pred', 'features_pred', 'roberta42_pred']].to_csv(
         out / 'case_outcomes.csv', index=False)
-    print(f'Prepared {len(sample)} local development cases and two BLANK blinded annotation forms.')
+    print(f'Prepared {len(sample)} development cases; blinded forms are in review/private (existing forms preserved).')
 
 
 if __name__ == '__main__':

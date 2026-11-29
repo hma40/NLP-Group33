@@ -1,14 +1,14 @@
 # Reproducible model experiments
 
-## Model definitions and ownership
+## Model definitions
 
 - `model1.py` / `src/baseline.py --model 1`: majority-class `DummyClassifier`.
 - `model2.py` / `src/baseline.py --model 2`: word unigram/bigram TF-IDF (`min_df=2`) and balanced logistic regression (`C=1`, `max_iter=1000`).
 - `model3.py` / `src/train_features.py`: the same classifier plus the original six style, five VADER sentiment and two clause-contrast features. `--ablation sentiment` drops the style branch. The algorithms and all-feature branch order match the original implementation.
-- `src/train_bert.py`: Twitter RoBERTa transformer baseline. The filename is historical; do not describe the current checkpoint as `bert-base-uncased` in the report.
+- `src/train_bert.py`: Twitter RoBERTa transformer baseline. The filename is historical; the implemented checkpoint is Twitter RoBERTa.
 - `src/evaluate.py`: common binary evaluation; accepts prediction CSVs and an optional gold CSV to verify IDs/labels independent of row order.
 
-Data preparation and the original model results remain unchanged. Humor/idiomaticity remain separate auxiliary tasks. For idioms, the default input now includes the specified MWE and target sentence; `--input-mode text` explicitly requests the earlier sentence-only baseline. Other metadata, source labels and ratings do not become inputs. Context-aware models, transfer experiments and SARC learning-curve orchestration remain separate experimental work.
+Data preparation and the original model results remain unchanged. Humor/idiomaticity remain separate auxiliary tasks. For idioms, the default input now includes the specified MWE and target sentence; `--input-mode text` explicitly requests the earlier sentence-only baseline. Other metadata, source labels and ratings do not become inputs. The TF-IDF context comparison uses the same rows and settings for target-only and concatenated-context inputs. Transfer and SARC learning-curve experiments are not included.
 
 ## Baseline workflow
 
@@ -50,8 +50,8 @@ Reservations are retained if training/evaluation crashes. This is deliberate: a 
 
 `--force` can replace only an unevaluated search-only config. Final runs, checkpoint files and evaluation artifacts remain immutable through the normal CLI. Never select a replacement experiment based on the old test score.
 
-## Final project experiments
+## Recorded experiments
 
-The `final-project-v1` study now contains the complete primary comparison, explicit A/B/C/D ablations, paired uncertainty, secondary traditional models, FigLang context comparison, 40 development error analyses, figures and the final report draft. Use `--ablation sentiment-only` for B and `--ablation sentiment-contrast` for C; legacy `sentiment` already includes contrast. `--input-mode context` serializes only preceding conversation and target, excluding annotation metadata.
+The `final-project-v1` study contains the primary comparison, A/B/C/D ablations, paired uncertainty, secondary traditional models, FigLang context comparison and development disagreement samples. Use `--ablation sentiment-only` for B and `--ablation sentiment-contrast` for C; legacy `sentiment` already includes contrast. `--input-mode context` serializes preceding conversation and target, excluding annotation metadata.
 
-See REPRODUCING_FINAL_RESULTS.md for executed commands and exact scope. Independent human annotation/agreement remain outstanding. Cross-dataset transfer and sample-size/full-SARC experiments were not run. Academic deliverables and drafting materials remain local and gitignored.
+See [reproduction commands](REPRODUCING_FINAL_RESULTS.md) for verification scope. Cross-dataset transfer and full-corpus SARC experiments are not included.

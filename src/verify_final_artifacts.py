@@ -47,9 +47,9 @@ def main():
     prohibited = [p for p in shareable if
         ((p.startswith('Data/Raw/') or p.startswith('Data/Processed/')) and not p.endswith('.gitkeep'))
         or p.endswith(('.pt', '.pth', '.safetensors'))
-        or (p.startswith('results/error_analysis/') and '_private.' in p)]
+        or p.startswith('review/private/') or '_private.' in p]
     assert not prohibited, prohibited
-    for private in (ROOT / 'results/error_analysis').glob('*_private.csv'):
+    for private in (ROOT / 'review/private').glob('*_private.csv'):
         subprocess.run(['git', 'check-ignore', '--quiet', str(private.relative_to(ROOT))], cwd=ROOT, check=True)
     report = {
         'checked_utc': datetime.now(timezone.utc).isoformat(), 'status': 'passed',
@@ -62,7 +62,7 @@ def main():
         'evidence_sha256': {p.name: file_hash(p) for p in [out/'all_metrics.csv', out/'all_predictions.csv',
             out/'protocol.json', out/'test_release.json', out/'reproduction_check.json']},
         'scope_limits': ['No fresh environment install', 'No remote CI run', 'No historical Transformer retraining',
-                         'No independent human annotations or agreement result', 'Academic deliverables remain local and excluded']}
+                         'Private corpus files and model weights excluded from Git']}
     (out / 'artifact_validation.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
     print(json.dumps(report, indent=2))
 

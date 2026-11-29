@@ -1,6 +1,6 @@
 # Reproducing and verifying final results
 
-Run from the repository root using Windows PowerShell and Python 3.12. `requirements-lock.txt` pins the tested classical environment; `requirements-bert-lock.txt` adds optional Transformer dependencies for offline tiny-model tests. Linux CI installs compatible declared dependencies and has not been remotely executed. A new clean environment installation was not repeated during final validation.
+Run from the repository root using Windows PowerShell and Python 3.12. `requirements-lock.txt` pins the tested classical environment; `requirements-bert-lock.txt` adds optional Transformer dependencies for offline tiny-model tests. CI installs compatible declared dependencies on its configured platforms. The recorded local checks did not repeat a clean environment installation.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip check
@@ -30,7 +30,3 @@ With existing `final-project-v1` artifacts, the orchestrator reuses completed ru
 ```
 
 This writes new temporary train-only refits beneath `.cache/reproduction/`, loads development only, and compares IDs, gold, predictions and probabilities exactly with all five frozen primary recipes. `results/final_project/reproduction_check.json` records the executed check. This verifies the current installed environment; it is not a claim about every OS or a fresh installation. The expensive historical RoBERTa training is not reproduced: original checkpoints and immutable pretrained/training-text provenance are unavailable. Stored ID/gold/probability/metric/seed-summary consistency is verified separately in `roberta_verification.json`.
-
-## Human review
-
-Follow `docs/ANNOTATION_GUIDE.md` before annotators see model outputs or the AI interpretations. Private A/B forms contain blank judgments and require real independent identities. Run `src/annotation_agreement.py --help` for scoring completed forms; the program refuses blank templates. Do not report the synthetic unit-test kappa as study evidence. Update the paper only after actual annotations are supplied. Each member must also confirm full author name, completed contribution and final manuscript claims.

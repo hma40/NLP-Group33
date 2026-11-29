@@ -44,3 +44,6 @@ results/bert/**/*-limit*/
 
 # Superseded development-only baseline runs; retain locally
 /results/baselines/**/safeguards-v2/
+
+# Local review forms and corpus examples
+/review/private/

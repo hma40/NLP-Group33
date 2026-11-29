@@ -1,6 +1,6 @@
 # Dataset provenance and preparation decisions
 
-Original sources checked on November 20, 2026; humor/idiom sources added November 21. See [the expansion report](FIGURATIVE_EXPANSION.md) for new sources, terms, statistics and experimental design. `config/dataset_sources.json` pins GitHub/Hugging Face revisions and SHA-256 checksums for 29 downloaded files (22 original plus seven additions). The official SARC archive has no Git revision, so its exact downloaded bytes are pinned by checksum. Downloaded READMEs and license files remain next to raw data for local reference.
+Original sources checked on November 20, 2026; humor/idiom sources added November 21. See [auxiliary dataset documentation](AUXILIARY_DATASETS.md) for new sources, terms, statistics and experimental design. `config/dataset_sources.json` pins GitHub/Hugging Face revisions and SHA-256 checksums for 29 downloaded files (22 original plus seven additions). The official SARC archive has no Git revision, so its exact downloaded bytes are pinned by checksum. Downloaded READMEs and license files remain next to raw data for local reference.
 
 ## Sources, formats and terms
 
@@ -24,7 +24,7 @@ Each dataset directory contains `train.csv`, `dev.csv`, `test.csv`, encoded as U
 
 For the original irony/sarcasm datasets, cleaning strips leading/trailing whitespace and explicit label-revealing `#irony`, `#sarcasm`, `#sarcastic`, `#not`, and standalone `/s` markers, case-insensitively. It applies to targets, context, parents and rephrasings. The marker policy is deliberately narrow; words such as ordinary “not” remain. Original target text stays in `original_text`; full original records remain in `Data/Raw`. Capitalization, punctuation, emojis, repeated characters, stop words and internal whitespace are retained. `markers_removed_rows` counts targets containing a recognized marker; `trimmed_or_marker_cleaned_rows` includes whitespace trimming too.
 
-The added humor/idiom tasks trim boundary whitespace only and retain sarcasm hashtags. For idioms, following context is retained separately from preceding context, and the specified MWE is a legitimate model input. Human labels, ratings and source IDs remain metadata. The expansion report documents local idiom splitting and official humor dev/test preservation.
+The added humor/idiom tasks trim boundary whitespace only and retain sarcasm hashtags. For idioms, following context is retained separately from preceding context, and the specified MWE is a legitimate model input. Human labels, ratings and source IDs remain metadata. The auxiliary dataset documentation documents local idiom splitting and official humor dev/test preservation.
 
 ## Leakage and split policy
 
@@ -37,7 +37,7 @@ The added humor/idiom tasks trim boundary whitespace only and retain sarcasm has
 7. Split the remaining official training pool 80/20 with seed 42. Use stratification for independent singleton records; otherwise choose among 256 group splits by size and label balance, requiring both classes in each split. Without an official test, split 80/10/10 approximately, prioritizing components over exact proportions. The same seed and source bytes reproduce the same CSVs.
 8. Independently reload CSVs and check unique IDs, binary labels, nonempty text, JSON contexts, disjoint groups and normalized targets, reported counts and SHA-256 hashes. Audit JSON records actual counts, class percentages, removals and split percentages.
 
-Available thread IDs and authors are protected where present. FigLang has no original thread or author IDs, and SemEval releases do not supply authors. Shared-context grouping is a proxy and cannot reconstruct every original conversation. Common short acknowledgments and deleted-message placeholders are not used as conversation links. Remaining limitations belong in the final report.
+Available thread IDs and authors are protected where present. FigLang has no original thread or author IDs, and SemEval releases do not supply authors. Shared-context grouping is a proxy and cannot reconstruct every original conversation. Common short acknowledgments and deleted-message placeholders are not used as conversation links. These limitations apply to the prepared splits and reported scores.
 
 The aggregate cross-dataset audit also finds **177 shared normalized target strings between FigLang Reddit and this SARC sample**, plus one between SARC and each SemEval dataset. Normalized matches may include generic phrases; consult `cross_dataset_overlap.csv` for exact-string counts and `cross_dataset_split_overlap.csv` for partition-level counts. These separate benchmark datasets are intentionally retained. Before transfer or combined-dataset experiments, create derived source-training splits excluding target-evaluation overlaps and document the exclusions. Do not report naive transfer scores as independent generalization.
 

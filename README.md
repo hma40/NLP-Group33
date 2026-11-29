@@ -1,10 +1,35 @@
-# NLP Group 33 — Detecting Verbal Irony in Social Media
+# Verbal irony detection in social media
 
-The repository prepares five irony/sarcasm datasets plus two auxiliary humor/idiom datasets and implements all four model families. Models 1–3 now save configurations, predictions and complete metrics; committed SemEval 2018 Twitter RoBERTa results are available. See [experiment instructions](docs/EXPERIMENTS.md) for frozen runs, safeguards and validation. SemEval 2018 remains the primary irony benchmark. Read the [November 21 expansion report](docs/FIGURATIVE_EXPANSION.md) for the response to proposal feedback, source selection, new task meanings and limitations.
+Classify irony and sarcasm with majority, TF-IDF, handcrafted-feature and Twitter RoBERTa models. SemEval 2018 Task A is the primary benchmark. Humor and idiomaticity are separate auxiliary classification tasks.
 
-## Windows quick start
+## Repository structure
 
-Run these PowerShell commands from the repository root. Python 3.12 is validated. The current machine already has `.venv`; teammates create their own environment:
+```text
+.
+├── model1.py                   # Majority-class baseline
+├── model2.py                   # TF-IDF plus logistic regression
+├── model3.py                   # TF-IDF plus linguistic features
+├── src/                        # Data preparation, models and evaluation
+├── config/dataset_sources.json # Pinned download sources and checksums
+├── Data/
+│   ├── Raw/                    # Downloaded corpora, local only
+│   └── Processed/              # Train/dev/test CSVs, local only
+├── results/
+│   ├── baselines/              # Classical configurations and predictions
+│   ├── bert/                   # Stored Transformer runs
+│   ├── final_project/          # Combined metrics, intervals and figures
+│   ├── dataset_statistics/     # Counts, audits and overlap diagnostics
+│   └── error_analysis/         # Development sample IDs and model outcomes
+├── Notebooks/                  # Dataset exploration
+├── tests/                      # Data, model and experiment regression tests
+├── docs/                       # Technical methods and reproduction guide
+├── review/                     # Separate review instructions and history
+└── requirements*.txt           # Dependencies and tested environment pins
+```
+
+## Get started
+
+Use Python 3.12. From the repository root in Windows PowerShell:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -13,124 +38,101 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe src/preprocess.py --dataset semeval2018
 ```
 
-SemEval 2018 is then ready at `Data/Processed/semeval2018/{train,dev,test}.csv` with 3,067 / 767 / 784 examples. For all seven datasets, including both FigLang platforms, a manageable official SARC sample, humor and English idioms:
+On macOS/Linux, create the environment with `python3.12 -m venv .venv` and use `.venv/bin/python` for the same commands. `requirements-lock.txt` records the tested Windows classical-model environment.
+
+The primary split contains 3,067 training, 767 development and 784 official test examples. Read [dataset sources and terms](docs/DATASETS.md) before obtaining or redistributing corpora. Text and model weights remain local; Git includes preparation code, source manifests, aggregate statistics and text-free predictions.
+
+## Run the classical models
+
+Evaluate development data first. Choose a new run ID for each configuration:
+
+```powershell
+.\.venv\Scripts\python.exe model1.py --dataset semeval2018 --run-id example-v1
+.\.venv\Scripts\python.exe model2.py --dataset semeval2018 --run-id example-v1
+.\.venv\Scripts\python.exe model3.py --dataset semeval2018 --run-id example-v1
+```
+
+| Model | Implementation | Inputs |
+| --- | --- | --- |
+| 1 | Most-frequent training label | Class prior |
+| 2 | Word unigram/bigram TF-IDF and balanced logistic regression | Target text |
+| 3 | Model 2 plus 13 standardized numerical features | Target text, sentiment, clause contrast and style |
+| 4 | Fine-tuned `cardiffnlp/twitter-roberta-base` | Tokenized target text |
+
+Classical defaults use `C=1`, `min_df=2`, seed 42 and train-only vectorizer/scaler fitting. Model 3 supports controlled feature ablations:
+
+```powershell
+# B: TF-IDF plus five sentiment features
+.\.venv\Scripts\python.exe model3.py --dataset semeval2018 --ablation sentiment-only --run-id example-v1
+# C: add two clause-contrast features
+.\.venv\Scripts\python.exe model3.py --dataset semeval2018 --ablation sentiment-contrast --run-id example-v1
+```
+
+A is Model 2; D is Model 3 with the default `--ablation all`. The legacy `sentiment` option means sentiment plus contrast.
+
+After selecting a configuration using development data, append `--split test` to its identical command:
+
+```powershell
+.\.venv\Scripts\python.exe model2.py --dataset semeval2018 --run-id example-v1 --split test
+```
+
+Each run saves `config.json`, `predictions_<split>.csv`, `metrics_<split>.json` and reservation files under `results/baselines/<dataset>/<model>/<run-id>/`. Predictions contain `id,label,pred,prob_positive`. Metrics include positive precision/recall/F1, macro-F1, accuracy and confusion matrices ordered `[0,1]`. Completed stages cannot be overwritten; test requires matching development data, code, environment and settings.
+
+## Run Twitter RoBERTa
+
+Install optional dependencies. A GPU is recommended for full training; offline regression tests use a tiny CPU model.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-bert.txt
+.\.venv\Scripts\python.exe src/train_bert.py --dataset semeval2018 --run-id example-roberta --search
+.\.venv\Scripts\python.exe src/train_bert.py --dataset semeval2018 --run-id example-roberta --final --seeds 42 43 44
+# Run only after the configuration and checkpoints are frozen:
+.\.venv\Scripts\python.exe src/train_bert.py --dataset semeval2018 --run-id example-roberta --eval-test --seeds 42 43 44
+```
+
+Search selects settings on development data. Final training and evaluation bind model identity, data/code hashes and checkpoint fingerprints. New outputs go under `results/bert/`; weights go under the ignored `checkpoints/` directory. See [experiment safeguards](docs/EXPERIMENTS.md) for interrupted runs and historical artifacts. `requirements-bert-lock.txt` records the tested Windows Transformer environment.
+
+## Use other datasets and inputs
+
+Prepared dataset names are `semeval2018`, `semeval2022`, `figlang2020/twitter`, `figlang2020/reddit`, `sarc`, `nikesh66`, `hahackathon` and `semeval2022_idioms`. Download/preparation uses `--dataset figlang2020` for both FigLang portions, or `--dataset all` for all sources:
 
 ```powershell
 .\.venv\Scripts\python.exe src/download_data.py --dataset all
 .\.venv\Scripts\python.exe src/preprocess.py --dataset all
 .\.venv\Scripts\python.exe src/validate_data.py
 .\.venv\Scripts\python.exe src/explore_data.py
+```
+
+All portions use train/dev/test CSVs with `id`, `text`, `label` and metadata. Fit only on training, tune on development and reserve test for frozen evaluation. Source labels, irony subtypes, ratings and rephrasings are excluded from model inputs.
+
+- FigLang context: use `model2.py --dataset figlang2020/twitter --input-mode context --run-id example-context`; the default is target text only. Compare the same rows/splits.
+- Idiomaticity: `--dataset semeval2022_idioms` defaults to specified MWE plus target sentence. `--input-mode text` requests a sentence-only variant. The local split is MWE-disjoint; 916 official test records have no gold labels and are excluded from labeled evaluation.
+- Humor: `--dataset hahackathon` predicts humorous versus non-humorous text. Its labels are separate from sarcasm labels.
+- SARC: the default is a bounded official-source sample. Scores do not represent the full corpus. See [sampling and leakage methods](docs/DATASETS.md) and `src/sample_training.py --help` for size experiments.
+
+## Inspect results and verify experiments
+
+The recorded `final-project-v1` study includes primary ablations, traditional models on seven secondary portions, FigLang context comparisons and stored three-seed RoBERTa predictions.
+
+| Primary model | Test positive F1 |
+| --- | --- |
+| Majority | 0.0000 |
+| TF-IDF | 0.6167 |
+| TF-IDF plus all features | 0.5973 |
+| Twitter RoBERTa | 0.7462 ± 0.0050 seed standard deviation |
+
+The all-feature minus TF-IDF test difference is −0.0194 with a 95% paired bootstrap interval [−0.0484, 0.0092]. A held-out feature improvement is not established. Stored RoBERTa predictions/metrics are verified; original training checkpoints and complete historical training provenance are unavailable.
+
+- [Primary comparison](results/final_project/main_comparison.csv), [ablations](results/final_project/ablation.csv), [paired intervals](results/final_project/paired_bootstrap.csv) and [figures](results/final_project/figures/).
+- [All evaluation metrics](results/final_project/all_metrics.csv) and [text-free predictions](results/final_project/all_predictions.csv).
+- [Dataset statistics](results/dataset_statistics/comparison.csv), [auxiliary dataset methods](docs/AUXILIARY_DATASETS.md) and [reproduction guide](docs/REPRODUCING_FINAL_RESULTS.md).
+
+```powershell
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe src/download_data.py --verify-only
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -m jupyter notebook Notebooks
+.\.venv\Scripts\python.exe src/verify_final_artifacts.py
+.\.venv\Scripts\python.exe src/verify_reproduction.py
 ```
 
-Read [dataset terms, provenance and methodology](docs/DATASETS.md) before downloading or distributing data. The SARC download is about 430 MiB, and its streaming scan can take several minutes. No GPU, torch, transformers or sentiment downloads are needed for preparation. Requirements retain the previously listed libraries; `ijson` adds streaming. `requirements-lock.txt` records the tested Windows Python 3.12 environment. Use it instead of the unpinned requirements when exact package reproduction on Windows is required. On macOS/Linux use `python` in your environment instead of the Windows executable path.
-
-The existing `Data/Raw` and `Data/Processed` capitalization is preserved for compatibility with the repository. Scripts resolve paths with `pathlib` relative to their own source files, so their working directory does not control output locations. Raw and processed text are gitignored. Downloads are pinned by revision and checksum in [the source manifest](config/dataset_sources.json), and `download_data.py --verify-only` checks local bytes without network access.
-
-## Model interface for teammates
-
-Each directory has identical train/dev/test CSV names. The eight prepared portions are `semeval2018`, `semeval2022`, `figlang2020/twitter`, `figlang2020/reddit`, `sarc`, `nikesh66`, `hahackathon`, and `semeval2022_idioms`.
-
-The added tasks remain independent: `hahackathon` uses 1 = humorous (7,996 / 1,000 / 1,000); `semeval2022_idioms` uses 1 = idiomatic use of the specified MWE (3,043 / 378 / 372). Idiom splits are new local MWE-disjoint splits because official test gold is unavailable. Its separate `unlabeled_official_test.csv` has 916 English texts and must not enter labeled evaluation. Consult `src/dataset_catalog.py` for task meanings; do not treat humor/idiom labels as sarcasm gold or combine them into exclusive classes.
-
-For idiomaticity, supply `mwe` to identify the target expression. `context` holds the preceding sentence and `following_context` the following sentence. Keep `source_label` and human annotations out of model inputs. Unlike the original sarcasm datasets, these new tasks retain sarcasm hashtags because they do not reveal humor/idiom gold labels.
-
-```python
-from pathlib import Path
-import pandas as pd
-
-folder = Path('Data/Processed/semeval2018')
-train = pd.read_csv(folder / 'train.csv', keep_default_na=False)
-dev = pd.read_csv(folder / 'dev.csv', keep_default_na=False)
-X_train, y_train = train['text'], train['label']
-X_dev, y_dev = dev['text'], dev['label']
-```
-
-Use `text` as the response-only input and `label` as the target. Keep capitalization, emojis and punctuation for linguistic features. Fit model vectorizers, feature scalers and classifiers only on training data. Tune with development positive-class F1; load test data for final evaluation after decisions are frozen. The schema also retains `id`, `irony_type`, JSON-list `context`, `source`, `platform`, `original_text` and available metadata. Subtypes and rephrasings are label-related metadata and must not enter ordinary target-only classifiers. Context experiments must use the same rows and splits for both model settings.
-
-Use SemEval Task B codes **2 = situational irony; 3 = other verbal irony**, following the official README. Authors/threads/rephrasings/duplicates are grouped where observable; see the methodology for unavailable identifiers and near-duplicate limitations. All official tests are retained, except that SARC explicitly uses a sampled official test by default. Do not compare its sample score to published full-test numbers.
-
-## SARC size experiments
-
-Prepare a larger base pool once, then generate nested training subsets while retaining that base development/test split:
-
-```powershell
-.\.venv\Scripts\python.exe src/preprocess.py --dataset sarc --sarc-sample-size 70000 --sarc-test-size 2000
-.\.venv\Scripts\python.exe src/sample_training.py --sizes 10000 20000 50000
-```
-
-The source pool must exceed the largest desired training size because of the 20% dev reservation and cleaning. The subset command rejects sizes larger than the actual prepared training set. Increasing the pool can require substantially more CPU/RAM for duplicate analysis; the default 10,000 + 2,000 selection is the locally validated configuration. Use `--sarc-test-size 0` only when full official-test preparation is feasible. Changing the source pool regenerates dev; use nested subsets of a fixed base for valid learning curves.
-
-## Traditional baselines and feature ablations
-
-Models 1–3 retain the existing default algorithms. The root scripts remain supported; reusable implementations now live in `src/baseline.py` and `src/features.py`. Model 1 uses `DummyClassifier(strategy="most_frequent")`. Model 2 uses word unigram/bigram TF-IDF and balanced logistic regression. Model 3 adds the original 13 style/sentiment/contrast features. VADER is declared in `requirements.txt` and bundles its lexicon.
-
-Run development experiments from PowerShell:
-
-```powershell
-.\.venv\Scripts\python.exe model1.py --dataset semeval2018 --run-id baseline-v2
-.\.venv\Scripts\python.exe model2.py --dataset semeval2018 --run-id baseline-v2
-.\.venv\Scripts\python.exe model3.py --dataset semeval2018 --run-id baseline-v2
-.\.venv\Scripts\python.exe model3.py --dataset semeval2018 --ablation sentiment --run-id baseline-v2
-```
-
-Outputs go to `results/baselines/<dataset>/<majority|tfidf|features-all|features-sentiment>/<run-id>/`: `config.json`, `predictions_dev.csv`, `metrics_dev.json`, and stage reservation files. Metrics include positive precision/recall/F1, macro-F1, accuracy and the `[0,1]` confusion matrix. Predictions contain `id,label,pred,prob_positive` without source text. New development settings require a new run ID. Both vectorizers and scalers are fitted on training data only.
-
-After freezing a configuration, use the identical command with `--split test`. It requires a completed development run with matching data/code/settings/environment and refuses repeat evaluation. The completed `final-project-v1` study now contains dev/test predictions for Models 1–3 and all four feature ablations. Use `sentiment-only` for pure sentiment and `sentiment-contrast` for sentiment plus contrast; legacy `sentiment` is the latter. `src/evaluate.py` can independently recompute saved scores and verify gold IDs/labels:
-
-```powershell
-.\.venv\Scripts\python.exe src/evaluate.py results/baselines/semeval2018/tfidf/baseline-v2/predictions_dev.csv --gold Data/Processed/semeval2018/dev.csv
-```
-
-## Transformer baseline
-
-`src/train_bert.py` fine-tunes Twitter RoBERTa (`cardiffnlp/twitter-roberta-base`), rather than the initially proposed `bert-base-uncased`. It uses target text for irony/sarcasm/humor. All model families default to explicit MWE + target input for idioms; use `--input-mode text` in a separate run for a sentence-only ablation. The completed context study compares TF-IDF target-only with context concatenation; Transformer context experiments remain future work.
-
-Install optional transformer dependencies (PyTorch minimum 2.3 for the AMP API):
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-bert.txt
-```
-
-`requirements-lock.txt` pins the baseline/data environment. `requirements-bert-lock.txt` extends it with the tested Windows Python 3.12 transformer environment. The separate heavyweight file keeps ordinary data preparation torch-free.
-
-Use the same explicit run ID for each stage:
-
-```powershell
-.\.venv\Scripts\python.exe src/train_bert.py --dataset semeval2018 --run-id transformer-v2 --search
-.\.venv\Scripts\python.exe src/train_bert.py --dataset semeval2018 --run-id transformer-v2 --final --seeds 42 43 44
-```
-
-Only after the experiment is frozen, the group may run the same invocation with `--eval-test --seeds 42 43 44`. Search/final never read `test.csv`. Search defaults to learning rates 1e-5/2e-5/3e-5, batch sizes 16/32 and 5 epochs, choosing positive-class dev F1 then macro-F1. Final training selects its best development epoch per seed.
-
-New configurations pin the full model identity and exact remote commit (or local model/tokenizer directory hash), input mode, token limit, warmup, weight decay, training/dev file hashes, implementation hashes and environment metadata. Final training honors those saved settings. Test evaluation verifies the final checkpoint hashes. Run names include the model namespace and an identity digest, preventing different repositories with the same short name from colliding.
-
-Final artifacts are immutable, even before test evaluation. `--force` only replaces search-only configurations; it cannot replace final or evaluated runs. Exclusive stage reservations block repeated/concurrent writes and mark failed attempts. Use a new `--run-id` for another experiment; do not delete reservation files to hide a previous test access. See [failure handling](docs/EXPERIMENTS.md).
-
-Historical committed results in `results/bert/semeval2018/twitter-roberta-base/` remain unchanged. Their IDs, labels, probabilities, metrics and seed summaries were verified, while older configs lack the new bindings and original checkpoints are absent. This establishes output consistency, not reconstruction of historical training. Without a new run ID the CLI detects that historical directory and protects it. Start a new named experiment to use the updated pipeline.
-
-New results go to `results/bert/<dataset>/<qualified-model-and-run-id>/`, including search/config, per-seed logs and predictions, subtype recall, summary, test evaluation log and reservation files. Checkpoints remain in gitignored `checkpoints/bert/`. The historical M1 Pro run timings are recorded in the saved artifacts; CUDA timings have not been measured.
-
-Run all regression tests without network access:
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-Transformer tests build a tiny random model/tokenizer locally on CPU. They require the optional dependencies but no model downloads. Colab can use the same commands with `python` after installing requirements and preparing the dataset; select a GPU for the real transformer. Keep each experiment's stages in an environment with identical prepared data and implementation files. Preserve result artifacts and store checkpoints privately rather than committing weights.
-
-## Outputs and ownership
-
-- [Final result tables](results/final_project/main_comparison.csv), [ablation table](results/final_project/ablation.csv), [paired intervals](results/final_project/paired_bootstrap.csv), and `results/final_project/figures/`: primary and exploratory secondary evidence.
-- [Reproduction guide](docs/REPRODUCING_FINAL_RESULTS.md): commands, verification evidence and historical-run limitations. Academic writing, presentation materials and their authoring scripts remain local and gitignored.
-- [Annotation guide](docs/ANNOTATION_GUIDE.md): private blinded forms are ready; independent human judgments and contribution confirmation remain team work.
-
-- [Preparation checklist](DATA_PREPARATION_CHECKLIST.md): current progress and validation status.
-- [Dataset statistics](results/dataset_statistics/comparison.csv): report table with platform, annotation, loaded/processed sizes, splits, positive percentage, context, subtypes and limitations.
-- `results/dataset_statistics/*.json`: detailed per-dataset missing-value, duplicate, conflict, cleaning and split audits, source-size metadata, and output checksums.
-- `results/dataset_statistics/cross_dataset*_overlap.csv`: transfer-experiment overlap diagnostics. FigLang Reddit and the SARC sample share 177 normalized targets; filter source training against target evaluation in a separately documented derived experiment before interpreting transfer scores.
-- `results/figures/`: class distributions, length histograms, split sizes and size comparison. SARC charts describe the sample.
-- `Notebooks/01_...` through `08_...`: individual exploration and consolidated comparison (06), including humor (07) and idioms (08). Notebooks show aggregates, avoiding restricted text in outputs. The original `exploration.ipynb` is preserved.
-
-The reusable model/evaluation modules now have implementations; compatibility root entry points are retained. Share code, result metrics, ID-only predictions and documentation. Keep corpus text and weights out of Git. The nikesh66 results are exploratory: its 5,000 input rows yield 224 nonconflicting unique texts and are split by template, with unverified provenance.
+The refit check trains five primary classical recipes and compares development predictions/probabilities exactly. It does not retrain RoBERTa or read test data. To verify an individual prediction file, use `src/evaluate.py <predictions.csv> --gold <gold.csv>`. Full orchestration commands and verification limits are documented in [the reproduction guide](docs/REPRODUCING_FINAL_RESULTS.md).

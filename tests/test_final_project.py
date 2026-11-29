@@ -8,7 +8,7 @@ import pandas as pd
 from src.baseline import build_model
 from src.experiment import input_texts
 from src.statistical_analysis import paired_bootstrap, align_predictions
-from src.annotation_agreement import agreement
+from review.annotation_agreement import agreement
 
 
 class FinalProjectTests(unittest.TestCase):
