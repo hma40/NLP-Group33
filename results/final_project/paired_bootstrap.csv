@@ -1,0 +1,11 @@
+dataset,split,reference,candidate,role,delta_f1,ci_low,ci_high,groups,examples,iterations,seed,method
+semeval2018,dev,tfidf,features-sentiment-only,exploratory,0.007011568020565462,-0.015001071442264504,0.02851699687791295,767,767,5000,42,paired percentile cluster bootstrap; resample group_id with replacement
+semeval2018,dev,tfidf,features-sentiment-contrast,exploratory,0.012352021959150195,-0.010760066930995607,0.03493161983587081,767,767,5000,42,paired percentile cluster bootstrap; resample group_id with replacement
+semeval2018,dev,tfidf,features-all,exploratory,0.02138263040967492,-0.0003891606605082975,0.043503872815801536,767,767,5000,42,paired percentile cluster bootstrap; resample group_id with replacement
+semeval2018,test,tfidf,features-sentiment-only,exploratory,-0.021159141850784602,-0.04736303656468829,0.004707837593351637,784,784,5000,42,paired percentile cluster bootstrap; resample group_id with replacement
+semeval2018,test,tfidf,features-sentiment-contrast,exploratory,-0.021159141850784602,-0.04746369443737855,0.0055811296394212475,784,784,5000,42,paired percentile cluster bootstrap; resample group_id with replacement
+semeval2018,test,tfidf,features-all,primary prespecified contrast,-0.019389288788212333,-0.04839997612026632,0.009214529048156414,784,784,5000,42,paired percentile cluster bootstrap; resample group_id with replacement
+figlang2020/twitter,dev,tfidf,tfidf-context,exploratory,0.014153343447310007,-0.01721051378601703,0.044035547265383314,893,949,5000,42,paired percentile cluster bootstrap; resample group_id with replacement
+figlang2020/twitter,test,tfidf,tfidf-context,exploratory,0.015565141822364237,-0.010163219872463814,0.04206374077455541,1627,1800,5000,42,paired percentile cluster bootstrap; resample group_id with replacement
+figlang2020/reddit,dev,tfidf,tfidf-context,exploratory,-0.02899913200240367,-0.06882543558267132,0.010981171502037685,873,882,5000,42,paired percentile cluster bootstrap; resample group_id with replacement
+figlang2020/reddit,test,tfidf,tfidf-context,exploratory,-0.055613602229969916,-0.08761837461055758,-0.02403190173284067,1297,1800,5000,42,paired percentile cluster bootstrap; resample group_id with replacement

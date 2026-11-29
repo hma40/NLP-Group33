@@ -1,0 +1,5 @@
+{
+  "protocol_sha256": "7e9dbd5994474b850271a0162ca6f7471d481e415dc4657df8a0158e80dae74c",
+  "released_utc": "2026-11-29T04:24:32.410171+00:00",
+  "decision": "Freeze all five classical recipes and their existing C=1 settings; no tuning from test results."
+}

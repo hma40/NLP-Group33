@@ -1,0 +1,36 @@
+{
+  "model": 3,
+  "dataset": "sarc",
+  "task": [
+    "sarcasm_detection",
+    "sarcastic",
+    "non_sarcastic"
+  ],
+  "C": 1.0,
+  "min_df": 2,
+  "ablation": "all",
+  "seed": 42,
+  "input_mode": "text",
+  "data_sha256": {
+    "train": "8f72c154e0a1ca10e5067a5ba428bec37365780b0510902d946cd782bc2c17d6",
+    "dev": "af280d4b1f84ee9edebc9700b5ede40e1fbdfa11a9857c7dc356c3aaa8829f96"
+  },
+  "implementation_sha256": {
+    "src/baseline.py": "b1c1310448da5fdec40aed6347a3a75aa5b191baa8fbc9fbbb7cf856d149a320",
+    "src/features.py": "3ff298a2aaef134a5a99ae80a81aa33cb2330d9af20ad43fd23bf5d057baa106",
+    "src/evaluate.py": "f1284d293bcfe01d35d7f3b667982f3beb3d0f1af6a957982fbfd194fed07bda",
+    "src/experiment.py": "cbbde21308ae1da3d1363a123ae3dc2057a1a46d23b749bc3e5c4cb50a567b68"
+  },
+  "provenance": {
+    "python": "3.12.9",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "vaderSentiment": "3.3.2"
+    },
+    "git_commit": "5d72defe75be173e761aec522dad6d9c55cdfd09"
+  }
+}

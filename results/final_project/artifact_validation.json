@@ -1,0 +1,32 @@
+{
+  "checked_utc": "2026-11-29T05:07:18.366405+00:00",
+  "status": "passed",
+  "evaluations_verified": 62,
+  "classical_evaluations": 56,
+  "historical_transformer_evaluations": 6,
+  "prediction_rows_verified": 60676,
+  "checks": [
+    "Unique evaluation keys",
+    "Exact gold IDs and labels",
+    "Valid binary predictions and finite probabilities",
+    "All five scalar metrics and confusion matrices recomputed",
+    "Unified predictions contain no corpus text",
+    "Historical Git artifacts unchanged modulo checkout line endings",
+    "Private corpora/forms/weights excluded from Git candidates"
+  ],
+  "historical_artifacts_preserved": 14,
+  "evidence_sha256": {
+    "all_metrics.csv": "2080a26f50994bef3a7237edc779b943216b4fe36cb4bada34047ffa671682c7",
+    "all_predictions.csv": "807c7b765229bb84ec9385f197b929f6207d6dfeb92ec57714dcf6b771244d96",
+    "protocol.json": "7e9dbd5994474b850271a0162ca6f7471d481e415dc4657df8a0158e80dae74c",
+    "test_release.json": "019563d72e9e0375520f21247da84434d771b4b855ef070f54f5ab2506180fd3",
+    "reproduction_check.json": "5ba66e66569efbd749a4fa12f83421d608c493c1eacdf3ae550a3b600c33f1fb"
+  },
+  "scope_limits": [
+    "No fresh environment install",
+    "No remote CI run",
+    "No historical Transformer retraining",
+    "No independent human annotations or agreement result",
+    "Academic deliverables remain local and excluded"
+  ]
+}

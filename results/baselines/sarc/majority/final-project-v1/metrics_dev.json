@@ -1,0 +1,27 @@
+{
+  "dataset": "sarc",
+  "model": "majority",
+  "split": "dev",
+  "train_count": 7802,
+  "count": 1947,
+  "evaluation_data_sha256": "af280d4b1f84ee9edebc9700b5ede40e1fbdfa11a9857c7dc356c3aaa8829f96",
+  "precision": 0.5007704160246533,
+  "recall": 1.0,
+  "f1_positive": 0.6673511293634496,
+  "macro_f1": 0.3336755646817248,
+  "accuracy": 0.5007704160246533,
+  "confusion_matrix": [
+    [
+      0,
+      972
+    ],
+    [
+      0,
+      975
+    ]
+  ],
+  "confusion_matrix_labels": [
+    0,
+    1
+  ]
+}

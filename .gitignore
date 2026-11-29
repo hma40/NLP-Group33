@@ -14,6 +14,8 @@ results/dataset_statistics/*_private.json
 *.pth
 *.safetensors
 .cache/
+results/error_analysis/*_private.csv
+results/error_analysis/*_private.md
 
 # Local task notes
 instructions.md
@@ -21,3 +23,24 @@ NOTES.md
 notes/
 # Debug runs made with train_bert.py --limit
 results/bert/**/*-limit*/
+
+# Local academic deliverables and drafting materials
+/docs/FINAL_REPORT*
+/docs/report_template.md
+/docs/PRESENTATION*
+/docs/*SCRIPT*
+/docs/*script*
+/docs/CHANGE_SUMMARY.md
+/docs/COMPLETION_STATUS.md
+/docs/PROJECT_REQUIREMENTS.md
+/src/render_report.py
+/scripts/build_report_docx.py
+/scripts/render_report_word.py
+/results/final_project/main_test_table.md
+/results/final_project/secondary_test_table.md
+/presentations/
+/paper/
+/presentation/
+
+# Superseded development-only baseline runs; retain locally
+/results/baselines/**/safeguards-v2/

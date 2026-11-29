@@ -1,0 +1,20 @@
+{
+  "status": "Saved predictions/labels/metrics verified; training was not rerun.",
+  "limitations": "Legacy run has no training-data-text/model-revision fingerprint and local weights are absent. Matching IDs/labels do not independently establish exact historical training text or absence of all prior test access.",
+  "files_sha256": {
+    "predictions_dev_seed42.csv": "38cddbaf545d9094ac37fb1f105a3127bf2cc9f41a4b5e595598e9dd22cd68b4",
+    "predictions_dev_seed43.csv": "368b1cb7dae9835ed1d475042eeb8e848c2140953f99947fc8242253699e1046",
+    "predictions_dev_seed44.csv": "92b52b1750ccbc7f69779c9d59fb3a1745ecbccc361af0482890190f53cd96fb",
+    "predictions_test_seed42.csv": "3c44309a8765612da3219461be7d49b31c104f1f6be340945fda36e57e27843c",
+    "predictions_test_seed43.csv": "2542b86b5e1580b35e90aaf8f7f47e030b584be326719521f48f30d43b058f0c",
+    "predictions_test_seed44.csv": "a284c3fa34a450f647ed26077035b7168fc1c7a148c4d5eecbfd9adfb46f96f4",
+    "search.csv": "dff8c3bbce369ce515848311ad9ec8937b29775c44b092e3980414e523bdd9a4",
+    "selected_config.json": "d9d72c4806722d6bd09b4a64d136127ccfd5376d8ce5a53f0045ccc362f924a6",
+    "subtype_recall_dev.csv": "fc6d4e61dcae3f244bbd154ad14862a8c43635d1fc19492d39aa040cdc01b6a7",
+    "summary.json": "fb76d0f16da60a503fbb614e6a6b4a695ad6763e55c279500213ebb60ffea739",
+    "test_eval_log.csv": "b6b852deef7f2af37fe6e9ec9b6ab0ab8c3895668086277e15bef8c5817ee952",
+    "train_log_seed42.csv": "62ac6ed5c2ee9c89a57fab876e1288684d9c3df3587394f0146b912e8d0b7ada",
+    "train_log_seed43.csv": "cf2c07256da5ba3c29527e9f3ea19a7a61973c29cc177ff40bd851127ffabfa3",
+    "train_log_seed44.csv": "a3eb6c9a4d8cf22b7bb0ef958ca56ead3cb13c3315f2e8123e894e04e901673f"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "checked_utc": "2026-11-29T04:49:42.113273+00:00",
+  "unit_tests": {
+    "command": ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+    "passed": 31,
+    "skipped": 0,
+    "status": "passed"
+  },
+  "dependencies": {
+    "command": ".venv/Scripts/python.exe -m pip check",
+    "status": "passed"
+  },
+  "sources": {
+    "command": ".venv/Scripts/python.exe src/download_data.py --verify-only",
+    "files": 29,
+    "status": "passed"
+  },
+  "processed": {
+    "command": ".venv/Scripts/python.exe src/validate_data.py",
+    "portions": 8,
+    "status": "passed"
+  },
+  "artifacts": {
+    "command": ".venv/Scripts/python.exe src/verify_final_artifacts.py",
+    "evaluations": 62,
+    "status": "passed"
+  },
+  "refits": {
+    "command": ".venv/Scripts/python.exe src/verify_reproduction.py",
+    "recipes": 5,
+    "status": "exact dev predictions and probabilities"
+  },
+  "remote_ci": "configured only; not executed",
+  "historical_transformer": "outputs verified; original training not reconstructed"
+}

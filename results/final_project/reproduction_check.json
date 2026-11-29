@@ -1,0 +1,47 @@
+{
+  "scope": "Five new train-only refits; development predictions compared in current installed environment. No test access.",
+  "checked_utc": "2026-11-29T04:45:07.589531+00:00",
+  "runs": [
+    {
+      "model": "majority",
+      "count": 767,
+      "predictions_identical": true,
+      "probabilities_identical": true,
+      "original_sha256": "2e79eedbde96d2e7e1c1251a33c7a65f13abf0a801b6e14a5a64cfb1e1a4508b",
+      "refit_sha256": "2e79eedbde96d2e7e1c1251a33c7a65f13abf0a801b6e14a5a64cfb1e1a4508b"
+    },
+    {
+      "model": "tfidf",
+      "count": 767,
+      "predictions_identical": true,
+      "probabilities_identical": true,
+      "original_sha256": "446c3aab9bdcc5167720c16b1cef061eb23806ef77fa8a51268d22eafcbf9707",
+      "refit_sha256": "446c3aab9bdcc5167720c16b1cef061eb23806ef77fa8a51268d22eafcbf9707"
+    },
+    {
+      "model": "features-sentiment-only",
+      "count": 767,
+      "predictions_identical": true,
+      "probabilities_identical": true,
+      "original_sha256": "3ae916d499d9ad0f2d8c380f4af7600060f359c620f75d96613a0abd699a169f",
+      "refit_sha256": "3ae916d499d9ad0f2d8c380f4af7600060f359c620f75d96613a0abd699a169f"
+    },
+    {
+      "model": "features-sentiment-contrast",
+      "count": 767,
+      "predictions_identical": true,
+      "probabilities_identical": true,
+      "original_sha256": "65c78539e10436e6b9e59e1beb9aafc73a4052482d5296431a8d4fd2a3b5e56b",
+      "refit_sha256": "65c78539e10436e6b9e59e1beb9aafc73a4052482d5296431a8d4fd2a3b5e56b"
+    },
+    {
+      "model": "features-all",
+      "count": 767,
+      "predictions_identical": true,
+      "probabilities_identical": true,
+      "original_sha256": "fafae16bbe359ee9e0f14ed20b4334b33f3b9033c9b799ceef4fdd44c9172e49",
+      "refit_sha256": "fafae16bbe359ee9e0f14ed20b4334b33f3b9033c9b799ceef4fdd44c9172e49"
+    }
+  ],
+  "historical_roberta": "Stored output consistency only; original checkpoints absent; training not reproduced."
+}

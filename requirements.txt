@@ -9,3 +9,4 @@ datasets
 scipy
 requests
 ijson
+vaderSentiment==3.3.2

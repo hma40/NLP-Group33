@@ -1,0 +1,169 @@
+{
+  "seed": 42,
+  "split": "development only",
+  "count": 40,
+  "sampling": "Purposive 10-per-disagreement bucket; deduplicate IDs; not a prevalence sample.",
+  "roberta_reference": "Prespecified seed 42, not selected using test performance",
+  "selection": [
+    {
+      "id": "train:2685",
+      "selection_bucket": "tfidf_correct_roberta_wrong"
+    },
+    {
+      "id": "train:740",
+      "selection_bucket": "tfidf_correct_roberta_wrong"
+    },
+    {
+      "id": "train:1907",
+      "selection_bucket": "tfidf_correct_roberta_wrong"
+    },
+    {
+      "id": "train:2242",
+      "selection_bucket": "tfidf_correct_roberta_wrong"
+    },
+    {
+      "id": "train:140",
+      "selection_bucket": "tfidf_correct_roberta_wrong"
+    },
+    {
+      "id": "train:1869",
+      "selection_bucket": "tfidf_correct_roberta_wrong"
+    },
+    {
+      "id": "train:2653",
+      "selection_bucket": "tfidf_correct_roberta_wrong"
+    },
+    {
+      "id": "train:416",
+      "selection_bucket": "tfidf_correct_roberta_wrong"
+    },
+    {
+      "id": "train:911",
+      "selection_bucket": "tfidf_correct_roberta_wrong"
+    },
+    {
+      "id": "train:3318",
+      "selection_bucket": "tfidf_correct_roberta_wrong"
+    },
+    {
+      "id": "train:689",
+      "selection_bucket": "roberta_correct_tfidf_wrong"
+    },
+    {
+      "id": "train:1542",
+      "selection_bucket": "roberta_correct_tfidf_wrong"
+    },
+    {
+      "id": "train:1362",
+      "selection_bucket": "roberta_correct_tfidf_wrong"
+    },
+    {
+      "id": "train:91",
+      "selection_bucket": "roberta_correct_tfidf_wrong"
+    },
+    {
+      "id": "train:2818",
+      "selection_bucket": "roberta_correct_tfidf_wrong"
+    },
+    {
+      "id": "train:1727",
+      "selection_bucket": "roberta_correct_tfidf_wrong"
+    },
+    {
+      "id": "train:3682",
+      "selection_bucket": "roberta_correct_tfidf_wrong"
+    },
+    {
+      "id": "train:1044",
+      "selection_bucket": "roberta_correct_tfidf_wrong"
+    },
+    {
+      "id": "train:131",
+      "selection_bucket": "roberta_correct_tfidf_wrong"
+    },
+    {
+      "id": "train:1823",
+      "selection_bucket": "roberta_correct_tfidf_wrong"
+    },
+    {
+      "id": "train:2252",
+      "selection_bucket": "handcrafted_helps"
+    },
+    {
+      "id": "train:137",
+      "selection_bucket": "handcrafted_helps"
+    },
+    {
+      "id": "train:3389",
+      "selection_bucket": "handcrafted_helps"
+    },
+    {
+      "id": "train:428",
+      "selection_bucket": "handcrafted_helps"
+    },
+    {
+      "id": "train:242",
+      "selection_bucket": "handcrafted_helps"
+    },
+    {
+      "id": "train:303",
+      "selection_bucket": "handcrafted_helps"
+    },
+    {
+      "id": "train:3370",
+      "selection_bucket": "handcrafted_helps"
+    },
+    {
+      "id": "train:1579",
+      "selection_bucket": "handcrafted_helps"
+    },
+    {
+      "id": "train:683",
+      "selection_bucket": "handcrafted_helps"
+    },
+    {
+      "id": "train:3707",
+      "selection_bucket": "handcrafted_helps"
+    },
+    {
+      "id": "train:256",
+      "selection_bucket": "handcrafted_hurts"
+    },
+    {
+      "id": "train:1840",
+      "selection_bucket": "handcrafted_hurts"
+    },
+    {
+      "id": "train:1836",
+      "selection_bucket": "handcrafted_hurts"
+    },
+    {
+      "id": "train:3032",
+      "selection_bucket": "handcrafted_hurts"
+    },
+    {
+      "id": "train:54",
+      "selection_bucket": "handcrafted_hurts"
+    },
+    {
+      "id": "train:940",
+      "selection_bucket": "handcrafted_hurts"
+    },
+    {
+      "id": "train:2881",
+      "selection_bucket": "handcrafted_hurts"
+    },
+    {
+      "id": "train:3714",
+      "selection_bucket": "handcrafted_hurts"
+    },
+    {
+      "id": "train:3782",
+      "selection_bucket": "handcrafted_hurts"
+    },
+    {
+      "id": "train:1171",
+      "selection_bucket": "handcrafted_hurts"
+    }
+  ]
+}
