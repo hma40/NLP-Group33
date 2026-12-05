@@ -1,0 +1,27 @@
+{
+  "dataset": "hahackathon",
+  "model": "majority",
+  "split": "dev",
+  "train_count": 7996,
+  "count": 1000,
+  "evaluation_data_sha256": "1ff5ab13f0085fa444113f49b06ffa231c6f1a02c2a30a7118607f0c1c791663",
+  "precision": 0.632,
+  "recall": 1.0,
+  "f1_positive": 0.7745098039215687,
+  "macro_f1": 0.3872549019607843,
+  "accuracy": 0.632,
+  "confusion_matrix": [
+    [
+      0,
+      368
+    ],
+    [
+      0,
+      632
+    ]
+  ],
+  "confusion_matrix_labels": [
+    0,
+    1
+  ]
+}

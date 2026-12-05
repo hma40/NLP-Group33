@@ -1,0 +1,27 @@
+{
+  "dataset": "semeval2018",
+  "model": "majority",
+  "split": "test",
+  "train_count": 3067,
+  "count": 784,
+  "evaluation_data_sha256": "b463ed01f2c78464d72187de6548edcd8a2afd417892c0ff1413c9c631939b27",
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1_positive": 0.0,
+  "macro_f1": 0.37629276054097055,
+  "accuracy": 0.6033163265306123,
+  "confusion_matrix": [
+    [
+      473,
+      0
+    ],
+    [
+      311,
+      0
+    ]
+  ],
+  "confusion_matrix_labels": [
+    0,
+    1
+  ]
+}

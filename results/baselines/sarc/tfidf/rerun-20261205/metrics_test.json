@@ -1,0 +1,27 @@
+{
+  "dataset": "sarc",
+  "model": "tfidf",
+  "split": "test",
+  "train_count": 7802,
+  "count": 2000,
+  "evaluation_data_sha256": "8c3cc1cd1443e989c1867bf1a6ced82d9096889224c3ee7ade70642cc94c9902",
+  "precision": 0.602436323366556,
+  "recall": 0.5614035087719298,
+  "f1_positive": 0.5811965811965812,
+  "macro_f1": 0.6063877642825011,
+  "accuracy": 0.608,
+  "confusion_matrix": [
+    [
+      672,
+      359
+    ],
+    [
+      425,
+      544
+    ]
+  ],
+  "confusion_matrix_labels": [
+    0,
+    1
+  ]
+}

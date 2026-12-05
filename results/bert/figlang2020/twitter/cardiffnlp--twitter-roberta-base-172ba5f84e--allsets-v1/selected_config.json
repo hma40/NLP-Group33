@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "dataset": "figlang2020/twitter",
+  "model": "cardiffnlp/twitter-roberta-base",
+  "model_revision": "cbb417e9647b51504caf68cbe1af6bbf56da06b7",
+  "model_source_sha256": null,
+  "input_mode": "text",
+  "data_sha256": {
+    "train": "b7caeca18a6c360e835c73c454eb545168cfca1d93d6ae8649638266f598dbd2",
+    "dev": "6cdccc0d2cb25bc35b2332963596921bcd684ccfda4e8d186529ec531bbd81c6"
+  },
+  "implementation_sha256": {
+    "src/train_bert.py": "c394af5f60352f840e17d864e85f75c6a14174423f6339266cd24822aebcba20",
+    "src/experiment.py": "db64fdbfa177b427a8995e287da814e277bcc25360e315ed384119f12e9f07bb"
+  },
+  "provenance": {
+    "python": "3.12.10",
+    "packages": {
+      "numpy": "2.3.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.24.0"
+    },
+    "git_commit": "f7b2c0fe6454ecaa22c6ed8a90fe3356c86d4ee2"
+  },
+  "learning_rate": 2e-05,
+  "batch_size": 32,
+  "max_epochs": 5,
+  "best_search_epoch": 3,
+  "epoch_selection": "best dev epoch per run (f1_positive, then macro_f1)",
+  "warmup_fraction": 0.1,
+  "weight_decay": 0.01,
+  "max_length": 128,
+  "search_seed": 42,
+  "search_dev_f1_positive": 0.8400374181478016,
+  "search_dev_macro_f1": 0.8168824002681108,
+  "limit": null,
+  "search_seconds": 265.8,
+  "frozen_at": "2026-12-04T23:37:56+00:00"
+}
