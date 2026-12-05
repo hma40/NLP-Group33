@@ -1,0 +1,33 @@
+dataset,model,f1_positive_mean,f1_positive_std,macro_f1_mean,macro_f1_std,accuracy_mean,accuracy_std,seeds
+semeval2018,Model 1: Majority,0.0,,0.3763,,0.6033,,1
+semeval2018,Model 2: TF-IDF,0.6167,,0.6562,,0.6607,,1
+semeval2018,Model 3: TF-IDF + features,0.5973,,0.6473,,0.6543,,1
+semeval2018,Model 4: Twitter RoBERTa,0.7462,0.005,0.7751,0.0082,0.7789,0.0092,3
+semeval2022,Model 1: Majority,0.0,,0.4615,,0.8571,,1
+semeval2022,Model 2: TF-IDF,0.2734,,0.5267,,0.6621,,1
+semeval2022,Model 3: TF-IDF + features,0.2716,,0.5128,,0.6321,,1
+semeval2022,Model 4: Twitter RoBERTa,0.3983,0.0262,0.6192,0.021,0.7474,0.0222,3
+figlang2020/twitter,Model 1: Majority,0.6667,,0.3333,,0.5,,1
+figlang2020/twitter,Model 2: TF-IDF,0.6691,,0.6507,,0.6517,,1
+figlang2020/twitter,Model 3: TF-IDF + features,0.6465,,0.6358,,0.6361,,1
+figlang2020/twitter,Model 4: Twitter RoBERTa,0.7676,0.0045,0.7441,0.0104,0.7467,0.0084,3
+figlang2020/reddit,Model 1: Majority,0.6667,,0.3333,,0.5,,1
+figlang2020/reddit,Model 2: TF-IDF,0.5943,,0.6204,,0.6222,,1
+figlang2020/reddit,Model 3: TF-IDF + features,0.6228,,0.6304,,0.6306,,1
+figlang2020/reddit,Model 4: Twitter RoBERTa,0.7019,0.0166,0.6881,0.0052,0.6894,0.0053,3
+sarc,Model 1: Majority,0.6527,,0.3264,,0.4845,,1
+sarc,Model 2: TF-IDF,0.5812,,0.6064,,0.608,,1
+sarc,Model 3: TF-IDF + features,0.6031,,0.6243,,0.6255,,1
+sarc,Model 4: Twitter RoBERTa,0.6816,0.0054,0.6666,0.0166,0.6682,0.0152,3
+nikesh66,Model 1: Majority,0.0,,0.3404,,0.5161,,1
+nikesh66,Model 2: TF-IDF,1.0,,1.0,,1.0,,1
+nikesh66,Model 3: TF-IDF + features,0.6957,,0.7581,,0.7742,,1
+nikesh66,Model 4: Twitter RoBERTa,0.3956,0.3433,0.5617,0.1917,0.6344,0.1037,3
+hahackathon,Model 1: Majority,0.7616,,0.3808,,0.615,,1
+hahackathon,Model 2: TF-IDF,0.8273,,0.799,,0.803,,1
+hahackathon,Model 3: TF-IDF + features,0.8278,,0.7932,,0.799,,1
+hahackathon,Model 4: Twitter RoBERTa,0.9556,0.0059,0.9417,0.0087,0.945,0.0078,3
+semeval2022_idioms,Model 1: Majority,0.6738,,0.3369,,0.5081,,1
+semeval2022_idioms,Model 2: TF-IDF,0.5805,,0.6059,,0.6075,,1
+semeval2022_idioms,Model 3: TF-IDF + features,0.5444,,0.5709,,0.5726,,1
+semeval2022_idioms,Model 4: Twitter RoBERTa,0.8203,0.036,0.8003,0.0454,0.8029,0.0442,3

@@ -1,0 +1,27 @@
+{
+  "dataset": "nikesh66",
+  "model": "features-all",
+  "split": "dev",
+  "train_count": 162,
+  "count": 31,
+  "evaluation_data_sha256": "501a3bcad7535ea4c08b09e6ee0b9fd7ed0855fd9ea194ba81414ba307df25be",
+  "precision": 0.6666666666666666,
+  "recall": 1.0,
+  "f1_positive": 0.8,
+  "macro_f1": 0.7181818181818183,
+  "accuracy": 0.7419354838709677,
+  "confusion_matrix": [
+    [
+      7,
+      8
+    ],
+    [
+      0,
+      16
+    ]
+  ],
+  "confusion_matrix_labels": [
+    0,
+    1
+  ]
+}

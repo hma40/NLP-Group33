@@ -1,0 +1,27 @@
+{
+  "dataset": "semeval2022",
+  "model": "majority",
+  "split": "dev",
+  "train_count": 2761,
+  "count": 689,
+  "evaluation_data_sha256": "67a0860a41e0612accbb1509afdfa5f0745bd9b809f71ee6cbf054f91e673329",
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1_positive": 0.0,
+  "macro_f1": 0.4286898839137645,
+  "accuracy": 0.7503628447024674,
+  "confusion_matrix": [
+    [
+      517,
+      0
+    ],
+    [
+      172,
+      0
+    ]
+  ],
+  "confusion_matrix_labels": [
+    0,
+    1
+  ]
+}

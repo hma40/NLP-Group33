@@ -1,0 +1,257 @@
+{
+  "model": "cardiffnlp/twitter-roberta-base",
+  "dataset": "figlang2020/reddit",
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 5080",
+  "torch": "2.11.0+cu128",
+  "selected_config": {
+    "schema_version": 2,
+    "dataset": "figlang2020/reddit",
+    "model": "cardiffnlp/twitter-roberta-base",
+    "model_revision": "cbb417e9647b51504caf68cbe1af6bbf56da06b7",
+    "model_source_sha256": null,
+    "input_mode": "text",
+    "data_sha256": {
+      "train": "f85f706d68e499d41ce5cfffaadf4871b0b8dc16d83888ca25c4b717605e534d",
+      "dev": "06d5ec095a51d784e7691813ed9133c2dd056844e5acea2107828030ade211d4"
+    },
+    "implementation_sha256": {
+      "src/train_bert.py": "c394af5f60352f840e17d864e85f75c6a14174423f6339266cd24822aebcba20",
+      "src/experiment.py": "db64fdbfa177b427a8995e287da814e277bcc25360e315ed384119f12e9f07bb"
+    },
+    "provenance": {
+      "python": "3.12.10",
+      "packages": {
+        "numpy": "2.3.3",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2",
+        "torch": "2.11.0+cu128",
+        "transformers": "5.24.0"
+      },
+      "git_commit": "f7b2c0fe6454ecaa22c6ed8a90fe3356c86d4ee2"
+    },
+    "learning_rate": 2e-05,
+    "batch_size": 32,
+    "max_epochs": 5,
+    "best_search_epoch": 2,
+    "epoch_selection": "best dev epoch per run (f1_positive, then macro_f1)",
+    "warmup_fraction": 0.1,
+    "weight_decay": 0.01,
+    "max_length": 128,
+    "search_seed": 42,
+    "search_dev_f1_positive": 0.7544783983140148,
+    "search_dev_macro_f1": 0.7342944138809337,
+    "limit": null,
+    "search_seconds": 250.0,
+    "frozen_at": "2026-12-04T23:44:07+00:00"
+  },
+  "provenance": {
+    "python": "3.12.10",
+    "packages": {
+      "numpy": "2.3.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.24.0"
+    },
+    "git_commit": "f7b2c0fe6454ecaa22c6ed8a90fe3356c86d4ee2"
+  },
+  "std": "sample standard deviation (ddof=1) across seeds",
+  "data": {
+    "train": {
+      "mention_rows": 2,
+      "url_rows": 0,
+      "truncated": 2,
+      "rows": 3515
+    },
+    "dev": {
+      "mention_rows": 0,
+      "url_rows": 0,
+      "truncated": 0,
+      "rows": 882
+    }
+  },
+  "seeds": {
+    "42": {
+      "train_seconds": 29.2,
+      "best_epoch": 3,
+      "checkpoint": "checkpoints\\bert\\figlang2020\\reddit\\cardiffnlp--twitter-roberta-base-172ba5f84e--allsets-v1\\seed42",
+      "checkpoint_sha256": "73c737a63850f721212cce6d6979278a8d3a67c5461823a02771f2b281a0209d",
+      "dev_confusion_matrix": [
+        [
+          289,
+          152
+        ],
+        [
+          78,
+          363
+        ]
+      ],
+      "dev": {
+        "precision": 0.7048543689320388,
+        "recall": 0.8231292517006803,
+        "f1_positive": 0.7594142259414226,
+        "macro_f1": 0.7373803802974439,
+        "accuracy": 0.7392290249433107
+      },
+      "test": {
+        "precision": 0.6623012160898035,
+        "recall": 0.7866666666666666,
+        "f1_positive": 0.7191467750126967,
+        "macro_f1": 0.6900454905106402,
+        "accuracy": 0.6927777777777778
+      },
+      "test_confusion_matrix": [
+        [
+          539,
+          361
+        ],
+        [
+          192,
+          708
+        ]
+      ],
+      "test_evaluated_at": "2026-12-04T23:45:45+00:00"
+    },
+    "43": {
+      "train_seconds": 27.9,
+      "best_epoch": 2,
+      "checkpoint": "checkpoints\\bert\\figlang2020\\reddit\\cardiffnlp--twitter-roberta-base-172ba5f84e--allsets-v1\\seed43",
+      "checkpoint_sha256": "14b6d18e324cf0ea3c6bdeadd7ea9182d845312369c07bf451a872f43c68bec2",
+      "dev_confusion_matrix": [
+        [
+          327,
+          114
+        ],
+        [
+          121,
+          320
+        ]
+      ],
+      "dev": {
+        "precision": 0.7373271889400922,
+        "recall": 0.7256235827664399,
+        "f1_positive": 0.7314285714285714,
+        "macro_f1": 0.7335433070866142,
+        "accuracy": 0.7335600907029478
+      },
+      "test": {
+        "precision": 0.7002314814814815,
+        "recall": 0.6722222222222223,
+        "f1_positive": 0.6859410430839002,
+        "macro_f1": 0.692099061846961,
+        "accuracy": 0.6922222222222222
+      },
+      "test_confusion_matrix": [
+        [
+          641,
+          259
+        ],
+        [
+          295,
+          605
+        ]
+      ],
+      "test_evaluated_at": "2026-12-04T23:45:47+00:00"
+    },
+    "44": {
+      "train_seconds": 27.9,
+      "best_epoch": 2,
+      "checkpoint": "checkpoints\\bert\\figlang2020\\reddit\\cardiffnlp--twitter-roberta-base-172ba5f84e--allsets-v1\\seed44",
+      "checkpoint_sha256": "cf08b88aa74430ac0c77c1e32b630f135794bf4ac14328b135a5b35064f7951f",
+      "dev_confusion_matrix": [
+        [
+          296,
+          145
+        ],
+        [
+          85,
+          356
+        ]
+      ],
+      "dev": {
+        "precision": 0.7105788423153693,
+        "recall": 0.8072562358276644,
+        "f1_positive": 0.7558386411889597,
+        "macro_f1": 0.7380166441954531,
+        "accuracy": 0.7392290249433107
+      },
+      "test": {
+        "precision": 0.6643426294820717,
+        "recall": 0.7411111111111112,
+        "f1_positive": 0.7006302521008403,
+        "macro_f1": 0.6822726732202314,
+        "accuracy": 0.6833333333333333
+      },
+      "test_confusion_matrix": [
+        [
+          563,
+          337
+        ],
+        [
+          233,
+          667
+        ]
+      ],
+      "test_evaluated_at": "2026-12-04T23:45:49+00:00"
+    }
+  },
+  "parameters": 124647170,
+  "config_sha256": "7e168fd8427c75f1f08ab5172b1c5b30ecac7db5f05b9ef26822d2fd90bb411c",
+  "dev_mean_std": {
+    "precision": {
+      "mean": 0.7175868000625001,
+      "std": 0.017333626673550935
+    },
+    "recall": {
+      "mean": 0.7853363567649282,
+      "std": 0.05231825390981773
+    },
+    "f1_positive": {
+      "mean": 0.7488938128529846,
+      "std": 0.015230633443500938
+    },
+    "macro_f1": {
+      "mean": 0.736313443859837,
+      "std": 0.00242001058752822
+    },
+    "accuracy": {
+      "mean": 0.737339380196523,
+      "std": 0.003272960709691781
+    }
+  },
+  "test_data_sha256": "6c833b4f7575c2f02c52d5eee20fd1704f0e07079b6523e3f086a3e4532bfacc",
+  "test_provenance": {
+    "python": "3.12.10",
+    "packages": {
+      "numpy": "2.3.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.24.0"
+    },
+    "git_commit": "f7b2c0fe6454ecaa22c6ed8a90fe3356c86d4ee2"
+  },
+  "test_mean_std": {
+    "precision": {
+      "mean": 0.6756251090177856,
+      "std": 0.021334174849900647
+    },
+    "recall": {
+      "mean": 0.7333333333333334,
+      "std": 0.05761729849984072
+    },
+    "f1_positive": {
+      "mean": 0.7019060233991459,
+      "std": 0.01663958691001549
+    },
+    "macro_f1": {
+      "mean": 0.6881390751926109,
+      "std": 0.005183174016420129
+    },
+    "accuracy": {
+      "mean": 0.6894444444444444,
+      "std": 0.005299662230094138
+    }
+  }
+}

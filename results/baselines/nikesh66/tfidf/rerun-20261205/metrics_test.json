@@ -1,0 +1,27 @@
+{
+  "dataset": "nikesh66",
+  "model": "tfidf",
+  "split": "test",
+  "train_count": 162,
+  "count": 31,
+  "evaluation_data_sha256": "3e9c935ff12904b45960574eee8b8d263e0b8e13e4a8374a8e4822d95814b0c5",
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_positive": 1.0,
+  "macro_f1": 1.0,
+  "accuracy": 1.0,
+  "confusion_matrix": [
+    [
+      16,
+      0
+    ],
+    [
+      0,
+      15
+    ]
+  ],
+  "confusion_matrix_labels": [
+    0,
+    1
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "model": 3,
+  "dataset": "hahackathon",
+  "task": [
+    "humor_detection",
+    "humorous",
+    "non_humorous"
+  ],
+  "C": 1.0,
+  "min_df": 2,
+  "ablation": "all",
+  "seed": 42,
+  "input_mode": "text",
+  "data_sha256": {
+    "train": "40ba5ddd508922dba47308da07fc300eb980c2bf4d621f59ed8558d9628582cb",
+    "dev": "1ff5ab13f0085fa444113f49b06ffa231c6f1a02c2a30a7118607f0c1c791663"
+  },
+  "implementation_sha256": {
+    "src/baseline.py": "00fb941c927e73efa157f6eb3b5943c76944c9bcc04707e7555d2dbfd87bb1fc",
+    "src/features.py": "3ff298a2aaef134a5a99ae80a81aa33cb2330d9af20ad43fd23bf5d057baa106",
+    "src/evaluate.py": "6a6a488966c1a4a18bb2fbe37705cd0f447586f8c08fbc3c6f49e2fa0fe2259a",
+    "src/experiment.py": "db64fdbfa177b427a8995e287da814e277bcc25360e315ed384119f12e9f07bb"
+  },
+  "provenance": {
+    "python": "3.12.10",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "vaderSentiment": "3.3.2"
+    },
+    "git_commit": "f7b2c0fe6454ecaa22c6ed8a90fe3356c86d4ee2"
+  }
+}

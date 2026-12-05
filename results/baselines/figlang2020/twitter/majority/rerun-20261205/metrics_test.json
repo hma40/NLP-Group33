@@ -1,0 +1,27 @@
+{
+  "dataset": "figlang2020/twitter",
+  "model": "majority",
+  "split": "test",
+  "train_count": 3797,
+  "count": 1800,
+  "evaluation_data_sha256": "ec2ef89324fa12c9dc71a534d3681de1480189ec2a9930171e4bd3008e2c1023",
+  "precision": 0.5,
+  "recall": 1.0,
+  "f1_positive": 0.6666666666666666,
+  "macro_f1": 0.3333333333333333,
+  "accuracy": 0.5,
+  "confusion_matrix": [
+    [
+      0,
+      900
+    ],
+    [
+      0,
+      900
+    ]
+  ],
+  "confusion_matrix_labels": [
+    0,
+    1
+  ]
+}

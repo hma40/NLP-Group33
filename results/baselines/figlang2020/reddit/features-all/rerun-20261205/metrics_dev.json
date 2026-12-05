@@ -1,0 +1,27 @@
+{
+  "dataset": "figlang2020/reddit",
+  "model": "features-all",
+  "split": "dev",
+  "train_count": 3515,
+  "count": 882,
+  "evaluation_data_sha256": "06d5ec095a51d784e7691813ed9133c2dd056844e5acea2107828030ade211d4",
+  "precision": 0.6698795180722892,
+  "recall": 0.6303854875283447,
+  "f1_positive": 0.6495327102803738,
+  "macro_f1": 0.6595681172547243,
+  "accuracy": 0.6598639455782312,
+  "confusion_matrix": [
+    [
+      304,
+      137
+    ],
+    [
+      163,
+      278
+    ]
+  ],
+  "confusion_matrix_labels": [
+    0,
+    1
+  ]
+}

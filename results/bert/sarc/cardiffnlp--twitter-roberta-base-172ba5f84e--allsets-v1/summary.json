@@ -1,0 +1,257 @@
+{
+  "model": "cardiffnlp/twitter-roberta-base",
+  "dataset": "sarc",
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 5080",
+  "torch": "2.11.0+cu128",
+  "selected_config": {
+    "schema_version": 2,
+    "dataset": "sarc",
+    "model": "cardiffnlp/twitter-roberta-base",
+    "model_revision": "cbb417e9647b51504caf68cbe1af6bbf56da06b7",
+    "model_source_sha256": null,
+    "input_mode": "text",
+    "data_sha256": {
+      "train": "8f72c154e0a1ca10e5067a5ba428bec37365780b0510902d946cd782bc2c17d6",
+      "dev": "af280d4b1f84ee9edebc9700b5ede40e1fbdfa11a9857c7dc356c3aaa8829f96"
+    },
+    "implementation_sha256": {
+      "src/train_bert.py": "c394af5f60352f840e17d864e85f75c6a14174423f6339266cd24822aebcba20",
+      "src/experiment.py": "db64fdbfa177b427a8995e287da814e277bcc25360e315ed384119f12e9f07bb"
+    },
+    "provenance": {
+      "python": "3.12.10",
+      "packages": {
+        "numpy": "2.3.3",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2",
+        "torch": "2.11.0+cu128",
+        "transformers": "5.24.0"
+      },
+      "git_commit": "f7b2c0fe6454ecaa22c6ed8a90fe3356c86d4ee2"
+    },
+    "learning_rate": 3e-05,
+    "batch_size": 16,
+    "max_epochs": 5,
+    "best_search_epoch": 3,
+    "epoch_selection": "best dev epoch per run (f1_positive, then macro_f1)",
+    "warmup_fraction": 0.1,
+    "weight_decay": 0.01,
+    "max_length": 128,
+    "search_seed": 42,
+    "search_dev_f1_positive": 0.7212962962962963,
+    "search_dev_macro_f1": 0.6870610662565679,
+    "limit": null,
+    "search_seconds": 522.1,
+    "frozen_at": "2026-12-04T23:54:36+00:00"
+  },
+  "provenance": {
+    "python": "3.12.10",
+    "packages": {
+      "numpy": "2.3.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.24.0"
+    },
+    "git_commit": "f7b2c0fe6454ecaa22c6ed8a90fe3356c86d4ee2"
+  },
+  "std": "sample standard deviation (ddof=1) across seeds",
+  "data": {
+    "train": {
+      "mention_rows": 0,
+      "url_rows": 0,
+      "truncated": 2,
+      "rows": 7802
+    },
+    "dev": {
+      "mention_rows": 1,
+      "url_rows": 0,
+      "truncated": 0,
+      "rows": 1947
+    }
+  },
+  "seeds": {
+    "42": {
+      "train_seconds": 114.2,
+      "best_epoch": 3,
+      "checkpoint": "checkpoints\\bert\\sarc\\cardiffnlp--twitter-roberta-base-172ba5f84e--allsets-v1\\seed42",
+      "checkpoint_sha256": "3402dba7e74c163bab1b3979c6eead000171ffa229e0482fcc5b69a6f4718df4",
+      "dev_confusion_matrix": [
+        [
+          566,
+          406
+        ],
+        [
+          196,
+          779
+        ]
+      ],
+      "dev": {
+        "precision": 0.6573839662447257,
+        "recall": 0.798974358974359,
+        "f1_positive": 0.7212962962962963,
+        "macro_f1": 0.6870610662565679,
+        "accuracy": 0.6908063687724705
+      },
+      "test": {
+        "precision": 0.6141924959216966,
+        "recall": 0.7770897832817337,
+        "f1_positive": 0.6861047835990889,
+        "macro_f1": 0.6521936660377716,
+        "accuracy": 0.6555
+      },
+      "test_confusion_matrix": [
+        [
+          558,
+          473
+        ],
+        [
+          216,
+          753
+        ]
+      ],
+      "test_evaluated_at": "2026-12-05T00:00:30+00:00"
+    },
+    "43": {
+      "train_seconds": 113.4,
+      "best_epoch": 2,
+      "checkpoint": "checkpoints\\bert\\sarc\\cardiffnlp--twitter-roberta-base-172ba5f84e--allsets-v1\\seed43",
+      "checkpoint_sha256": "a460f42b70296d9fba5d84922be67642161990245065dfdf147f57541133b790",
+      "dev_confusion_matrix": [
+        [
+          697,
+          275
+        ],
+        [
+          300,
+          675
+        ]
+      ],
+      "dev": {
+        "precision": 0.7105263157894737,
+        "recall": 0.6923076923076923,
+        "f1_positive": 0.7012987012987013,
+        "macro_f1": 0.7046361459769281,
+        "accuracy": 0.7046738572162301
+      },
+      "test": {
+        "precision": 0.6742034943473793,
+        "recall": 0.6769865841073271,
+        "f1_positive": 0.6755921730175077,
+        "macro_f1": 0.684734862018958,
+        "accuracy": 0.685
+      },
+      "test_confusion_matrix": [
+        [
+          714,
+          317
+        ],
+        [
+          313,
+          656
+        ]
+      ],
+      "test_evaluated_at": "2026-12-05T00:00:32+00:00"
+    },
+    "44": {
+      "train_seconds": 113.2,
+      "best_epoch": 3,
+      "checkpoint": "checkpoints\\bert\\sarc\\cardiffnlp--twitter-roberta-base-172ba5f84e--allsets-v1\\seed44",
+      "checkpoint_sha256": "40b0fdcc6b71063c3e405994de09e61b0f2c00314ea598b7216aa36b2b08d949",
+      "dev_confusion_matrix": [
+        [
+          611,
+          361
+        ],
+        [
+          240,
+          735
+        ]
+      ],
+      "dev": {
+        "precision": 0.6706204379562044,
+        "recall": 0.7538461538461538,
+        "f1_positive": 0.7098020280057943,
+        "macro_f1": 0.6900628351767863,
+        "accuracy": 0.6913199794555727
+      },
+      "test": {
+        "precision": 0.629018245004344,
+        "recall": 0.7471620227038184,
+        "f1_positive": 0.6830188679245283,
+        "macro_f1": 0.662786029706945,
+        "accuracy": 0.664
+      },
+      "test_confusion_matrix": [
+        [
+          604,
+          427
+        ],
+        [
+          245,
+          724
+        ]
+      ],
+      "test_evaluated_at": "2026-12-05T00:00:34+00:00"
+    }
+  },
+  "parameters": 124647170,
+  "config_sha256": "fb8f24de2c14dcbe0b2a2662f9363a633a147e55eddd6a8d1ac0367e7bfbb6a7",
+  "dev_mean_std": {
+    "precision": {
+      "mean": 0.6795102399968013,
+      "std": 0.027664033762717852
+    },
+    "recall": {
+      "mean": 0.7483760683760684,
+      "std": 0.05354330789867186
+    },
+    "f1_positive": {
+      "mean": 0.7107990085335972,
+      "std": 0.01003600662871309
+    },
+    "macro_f1": {
+      "mean": 0.6939200158034274,
+      "std": 0.009401023273248285
+    },
+    "accuracy": {
+      "mean": 0.6956000684814244,
+      "std": 0.00786232665858931
+    }
+  },
+  "test_data_sha256": "8c3cc1cd1443e989c1867bf1a6ced82d9096889224c3ee7ade70642cc94c9902",
+  "test_provenance": {
+    "python": "3.12.10",
+    "packages": {
+      "numpy": "2.3.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.24.0"
+    },
+    "git_commit": "f7b2c0fe6454ecaa22c6ed8a90fe3356c86d4ee2"
+  },
+  "test_mean_std": {
+    "precision": {
+      "mean": 0.6391380784244732,
+      "std": 0.031259210712207636
+    },
+    "recall": {
+      "mean": 0.7337461300309598,
+      "std": 0.05138241190713973
+    },
+    "f1_positive": {
+      "mean": 0.6815719415137083,
+      "std": 0.005403604569057515
+    },
+    "macro_f1": {
+      "mean": 0.6665715192545582,
+      "std": 0.016597584381704788
+    },
+    "accuracy": {
+      "mean": 0.6681666666666667,
+      "std": 0.015184970639857505
+    }
+  }
+}

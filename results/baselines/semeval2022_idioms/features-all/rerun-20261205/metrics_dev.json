@@ -1,0 +1,27 @@
+{
+  "dataset": "semeval2022_idioms",
+  "model": "features-all",
+  "split": "dev",
+  "train_count": 3043,
+  "count": 378,
+  "evaluation_data_sha256": "1b1eb4d2364dc3903d6b50f361ddbb19f8a0884b8e0e540a89410c4ea817f517",
+  "precision": 0.6645161290322581,
+  "recall": 0.533678756476684,
+  "f1_positive": 0.5919540229885057,
+  "macro_f1": 0.6219574036511156,
+  "accuracy": 0.6243386243386243,
+  "confusion_matrix": [
+    [
+      133,
+      52
+    ],
+    [
+      90,
+      103
+    ]
+  ],
+  "confusion_matrix_labels": [
+    0,
+    1
+  ]
+}

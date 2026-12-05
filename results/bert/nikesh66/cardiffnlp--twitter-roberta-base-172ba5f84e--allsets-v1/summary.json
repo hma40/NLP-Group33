@@ -1,0 +1,257 @@
+{
+  "model": "cardiffnlp/twitter-roberta-base",
+  "dataset": "nikesh66",
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 5080",
+  "torch": "2.11.0+cu128",
+  "selected_config": {
+    "schema_version": 2,
+    "dataset": "nikesh66",
+    "model": "cardiffnlp/twitter-roberta-base",
+    "model_revision": "cbb417e9647b51504caf68cbe1af6bbf56da06b7",
+    "model_source_sha256": null,
+    "input_mode": "text",
+    "data_sha256": {
+      "train": "078731704c623a54e3a4197e2fe089949bbdb4f56fa27c8fb76cc18cd899db93",
+      "dev": "501a3bcad7535ea4c08b09e6ee0b9fd7ed0855fd9ea194ba81414ba307df25be"
+    },
+    "implementation_sha256": {
+      "src/train_bert.py": "c394af5f60352f840e17d864e85f75c6a14174423f6339266cd24822aebcba20",
+      "src/experiment.py": "db64fdbfa177b427a8995e287da814e277bcc25360e315ed384119f12e9f07bb"
+    },
+    "provenance": {
+      "python": "3.12.10",
+      "packages": {
+        "numpy": "2.3.3",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2",
+        "torch": "2.11.0+cu128",
+        "transformers": "5.24.0"
+      },
+      "git_commit": "f7b2c0fe6454ecaa22c6ed8a90fe3356c86d4ee2"
+    },
+    "learning_rate": 1e-05,
+    "batch_size": 16,
+    "max_epochs": 5,
+    "best_search_epoch": 4,
+    "epoch_selection": "best dev epoch per run (f1_positive, then macro_f1)",
+    "warmup_fraction": 0.1,
+    "weight_decay": 0.01,
+    "max_length": 128,
+    "search_seed": 42,
+    "search_dev_f1_positive": 1.0,
+    "search_dev_macro_f1": 1.0,
+    "limit": null,
+    "search_seconds": 25.1,
+    "frozen_at": "2026-12-04T23:22:11+00:00"
+  },
+  "provenance": {
+    "python": "3.12.10",
+    "packages": {
+      "numpy": "2.3.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.24.0"
+    },
+    "git_commit": "f7b2c0fe6454ecaa22c6ed8a90fe3356c86d4ee2"
+  },
+  "std": "sample standard deviation (ddof=1) across seeds",
+  "data": {
+    "train": {
+      "mention_rows": 0,
+      "url_rows": 0,
+      "truncated": 0,
+      "rows": 162
+    },
+    "dev": {
+      "mention_rows": 0,
+      "url_rows": 0,
+      "truncated": 0,
+      "rows": 31
+    }
+  },
+  "seeds": {
+    "42": {
+      "train_seconds": 4.9,
+      "best_epoch": 4,
+      "checkpoint": "checkpoints\\bert\\nikesh66\\cardiffnlp--twitter-roberta-base-172ba5f84e--allsets-v1\\seed42",
+      "checkpoint_sha256": "b6abe2e177239cd8eda65a1eab06094024264179cc8d96fe9d5eec04b89e1714",
+      "dev_confusion_matrix": [
+        [
+          15,
+          0
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "dev": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_positive": 1.0,
+        "macro_f1": 1.0,
+        "accuracy": 1.0
+      },
+      "test": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_positive": 0.0,
+        "macro_f1": 0.3404255319148936,
+        "accuracy": 0.5161290322580645
+      },
+      "test_confusion_matrix": [
+        [
+          16,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ],
+      "test_evaluated_at": "2026-12-04T23:22:36+00:00"
+    },
+    "43": {
+      "train_seconds": 3.6,
+      "best_epoch": 5,
+      "checkpoint": "checkpoints\\bert\\nikesh66\\cardiffnlp--twitter-roberta-base-172ba5f84e--allsets-v1\\seed43",
+      "checkpoint_sha256": "704ec0e38e2aaaed304eeed93801281cf361204f65031a19300ed9e4cd25d5dd",
+      "dev_confusion_matrix": [
+        [
+          15,
+          0
+        ],
+        [
+          12,
+          4
+        ]
+      ],
+      "dev": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1_positive": 0.4,
+        "macro_f1": 0.5571428571428572,
+        "accuracy": 0.6129032258064516
+      },
+      "test": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1_positive": 0.5714285714285714,
+        "macro_f1": 0.6759581881533101,
+        "accuracy": 0.7096774193548387
+      },
+      "test_confusion_matrix": [
+        [
+          16,
+          0
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "test_evaluated_at": "2026-12-04T23:22:37+00:00"
+    },
+    "44": {
+      "train_seconds": 3.4,
+      "best_epoch": 4,
+      "checkpoint": "checkpoints\\bert\\nikesh66\\cardiffnlp--twitter-roberta-base-172ba5f84e--allsets-v1\\seed44",
+      "checkpoint_sha256": "2caac9b1cfd4dc9adde235879e720df67796e0bc9f1ffd021e2d9f5a86d1327f",
+      "dev_confusion_matrix": [
+        [
+          15,
+          0
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "dev": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_positive": 1.0,
+        "macro_f1": 1.0,
+        "accuracy": 1.0
+      },
+      "test": {
+        "precision": 0.7272727272727273,
+        "recall": 0.5333333333333333,
+        "f1_positive": 0.6153846153846154,
+        "macro_f1": 0.6688034188034189,
+        "accuracy": 0.6774193548387096
+      },
+      "test_confusion_matrix": [
+        [
+          13,
+          3
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "test_evaluated_at": "2026-12-04T23:22:38+00:00"
+    }
+  },
+  "parameters": 124647170,
+  "config_sha256": "ce7c99b7142a76f005d3e7d7b99b9b333f07552646a6928371b6f43849c7cb4f",
+  "dev_mean_std": {
+    "precision": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "recall": {
+      "mean": 0.75,
+      "std": 0.4330127018922193
+    },
+    "f1_positive": {
+      "mean": 0.7999999999999999,
+      "std": 0.34641016151377546
+    },
+    "macro_f1": {
+      "mean": 0.8523809523809524,
+      "std": 0.25568369064112
+    },
+    "accuracy": {
+      "mean": 0.8709677419354839,
+      "std": 0.22349042678308093
+    }
+  },
+  "test_data_sha256": "3e9c935ff12904b45960574eee8b8d263e0b8e13e4a8374a8e4822d95814b0c5",
+  "test_provenance": {
+    "python": "3.12.10",
+    "packages": {
+      "numpy": "2.3.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.24.0"
+    },
+    "git_commit": "f7b2c0fe6454ecaa22c6ed8a90fe3356c86d4ee2"
+  },
+  "test_mean_std": {
+    "precision": {
+      "mean": 0.5757575757575758,
+      "std": 0.5169309730070297
+    },
+    "recall": {
+      "mean": 0.3111111111111111,
+      "std": 0.27755546659548436
+    },
+    "f1_positive": {
+      "mean": 0.3956043956043956,
+      "std": 0.343307678061831
+    },
+    "macro_f1": {
+      "mean": 0.5617290462905409,
+      "std": 0.19168784986892562
+    },
+    "accuracy": {
+      "mean": 0.6344086021505376,
+      "std": 0.10369516947304254
+    }
+  }
+}
